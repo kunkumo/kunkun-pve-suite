@@ -51,6 +51,10 @@ Cross-machine file paste works identically whether triggered from the native Web
 
 ## 3. Process Proxy Link & Catalog Contract
 
+<div align="center">
+  <img src="../assets/demo-process-proxy.gif" alt="VM Manager Process Proxy & Line Probe Demo" width="840" />
+</div>
+
 `kk-vm` implements a unified parser across both its Go backend and WebUI preview layer supporting:
 - **Multi-Protocol URIs**: `hysteria2://` / `hy2://` (including `user:pass` credentials, port-hopping ranges `start-end`, `mport`, and filtering `obfs=none`), `vless://` (default `443`, `type=raw` → `tcp`, `httpupgrade`, IPv6, `reality`, `skip-cert-verify`), `trojan://` (`ws`/`grpc`/`fp`), `ss://` (SIP002 with `/` in Base64 + legacy full-Base64), `vmess://` (Base64 JSON), `tuic://`, `anytls://`, `socks5://`, `http://`.
 - **Subscription & Bundle Formats**: Clash YAML (`proxies:` and provider `payload:`), one-level `proxy-providers` expansion with relative URL resolution, Base64 subscriptions with post-decode UTF-8 BOM stripping, single-line URL auto-detection in paste boxes, and full JSON configuration bundles exported from the hub.
@@ -58,6 +62,10 @@ Cross-machine file paste works identically whether triggered from the native Web
 ---
 
 ## 4. Agent-Ready MCP & CLI Contract
+
+<div align="center">
+  <img src="../assets/demo-agent-mcp.gif" alt="Agent CLI & 6-Verb /v1/mcp Demo" width="840" />
+</div>
 
 Both `kcontrol` CLI and the `--remote` HTTP gateway are engineered so AI agents can inspect and operate environments with zero guesswork:
 

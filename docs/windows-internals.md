@@ -6,6 +6,10 @@ Building a pure-Go, zero-CGO Windows desktop runtime (`kk-vm` + `kcontrol`) expo
 
 ## 1. Pure-Go Win32 COM `IDataObject` & `IStream` Engineering
 
+<div align="center">
+  <img src="../assets/demo-virtual-clipboard.gif" alt="Win32 COM Virtual File Clipboard Demo" width="840" />
+</div>
+
 Instead of writing C++ shell extensions, `kk-vm` constructs native COM vtables in Go using `CoTaskMemAlloc` native headers mapped to Go objects via an atomic registry so the Windows clipboard never holds a raw Go heap pointer.
 
 ### Pitfall A · MS x64 COM ABI: 32-Bit `ULONG` in 64-Bit `uintptr`

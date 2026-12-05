@@ -44,6 +44,10 @@ flowchart LR
 2. **Data never hairpins through hypervisors**: File transfers and cross-machine pastes travel directly over LAN HTTP between the control hub and the guest OS, bypassing QEMU serial channels and hypervisor disk layers entirely.
 3. **Host capture stays pure**: The host-side video engine (`capture`) has **zero input injection or VM lifecycle responsibility**, eliminating lock contention between frame encoding and user interaction.
 
+<div align="center">
+  <img src="../assets/demo-video-wall.gif" alt="KControl Multi-Host Video Wall & Solo Lease" width="860" />
+</div>
+
 ---
 
 ## 3. Low-Latency H.264 Video Pipeline (`shared/videowire` & `shared/webplayer`)

@@ -11,6 +11,12 @@
 
 *Production architecture reference & engineering deep-dive — single-binary Go control plane, zero-copy host video pipeline, delayed COM virtual clipboard, process-level TUN networking, and automated Hyper-V lab verification.*
 
+<br/>
+
+<img src="assets/demo-video-wall.gif" alt="KControl Multi-Host WebCodecs Video Wall & 1080p30 Solo Lease" width="900" />
+
+<sub><em><b>KControl v0.9.36</b> — Multi-host WebCodecs H.264 video wall seamlessly upgrading to a 1080p30 solo stream over UDP P2P (RS-FEC + NACK) with static GOP first-frame paint.</em></sub>
+
 </div>
 
 ---
@@ -24,6 +30,39 @@ Instead of relying on heavy RDP/VNC stacks, fragile guest agents, or scattered s
 - **Control Plane** — mTLS 1.3 host orchestration + outbound TLS 1.3 guest hub (`D-Hub`) that works even behind NAT and without traditional serial guest agents.
 - **Media Plane** — Pure host-side H.264 capture with a single-source multi-subscriber broadcast hub, adaptive quality leases, WebCodecs hardware decoding, and RS-FEC + NACK UDP P2P relay.
 - **Data Plane** — Authenticated LAN HTTP file sharing paired with pure-Go Win32 COM `IDataObject`/`IStream` delayed virtual file clipboard streaming.
+
+---
+
+## Interactive UI & Runtime Demos
+
+> All UI mockups below are rendered from the real `KControl` / `kk-vm` dark-mode interfaces with RFC 5737 documentation addresses and synthetic telemetry.
+
+### 1. Process-Level TUN Proxy & Real-Time Line Probe (`kk-vm`)
+
+<div align="center">
+  <img src="assets/demo-process-proxy.gif" alt="VM Manager Process-Level TUN Proxy & Line Probe" width="860" />
+</div>
+
+- **Automatic descendant routing**: Selecting an application (`.exe`, `.lnk`, `.url`, `.bat`) dynamically tracks its full child/grandchild process tree into a dedicated Wintun interface (`Kunkun-TUN`) while excluding control-plane daemons (`kk-vm`, `kcontrol`, `tailscaled`) to prevent TUN self-locks.
+- **Zero-restart takeover**: Resets stale pre-proxy physical TCP sockets via `iphlpapi` so already-running apps enter the tunnel immediately, backed by atomic `.tmp → Rename` config saves and native TCP/UDP/HTTPS/throughput probing.
+
+### 2. Zero-Copy Cross-Machine Virtual File Clipboard (`clipwire` + Win32 COM)
+
+<div align="center">
+  <img src="assets/demo-virtual-clipboard.gif" alt="Zero-Copy Cross-Machine Virtual File Clipboard via clipwire & Win32 COM" width="860" />
+</div>
+
+- **312-byte metadata handshake**: Pressing `Ctrl+C` on Tier A registers an in-memory `CF_HDROP` ticket and sends only a compact `FileGroupDescriptorW` manifest over `D-Hub` TLS 1.3 — zero pre-copying and zero hypervisor hairpin.
+- **On-demand HTTP `Range` streaming**: Pressing `Ctrl+V` inside Tier D invokes a pure-Go Win32 COM `IDataObject` / `IStream` vtable (x64 `ULONG` truncation-safe, Medium-IL `CoInitializeSecurity` aware) that streams file bytes directly from Tier A/B LAN HTTP with native Windows Explorer progress and reconnect recovery.
+
+### 3. AI Agent JSON CLI & 6-Verb `/v1/mcp` Vision Gateway
+
+<div align="center">
+  <img src="assets/demo-agent-mcp.gif" alt="AI Agent JSON CLI & 6-Verb /v1/mcp In-Memory JPEG Snapshot" width="860" />
+</div>
+
+- **Zero-guesswork agent contract**: Every operator command supports `--json` and deterministic `--profile auto|acd|abcd` routing.
+- **Sub-frame in-memory vision**: `POST /v1/mcp` (`verb: "snap"`) and `/v1/snap?raw=1` decode the latest H.264 IDR frame directly from the broadcast hub into an in-memory JPEG (`0 B` disk writes) for autonomous visual grounding and control.
 
 ---
 
